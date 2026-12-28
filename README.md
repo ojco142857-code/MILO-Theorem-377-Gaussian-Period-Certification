@@ -26,7 +26,7 @@ El **Teorema #377 (`normalizaciones_y_periodos_mod41_67_137`)** certifica las nu
 3. **`minimalidad_semiperiodos_mod41_67_137`**: minimalidad estricta de los nueve semiperíodos (ningún $1 \le k < T$ anula la parte imaginaria).
 4. **`mod41_fuerza_ell_dos_377`**: filtro $\bmod\,41$ que fuerza $\ell = 2$ en $\mathrm{Fin}\,5$.
 5. **`periodicidad_universal_gp_377`**: ley universal de traslación $z^{k + T} = \pm z^k$ en cualquier anillo conmutativo $R$.
-6. **`divisibilidad_progresion_4080_por_periodos_377`** (`0` axiomas): todos los períodos completos $\{5, 20, 17, 34, 68\}$ dividen exactamente a $4080 = 12 \cdot \operatorname{lcm}(20, 68)$.
+6. **`divisibilidad_progresion_4080_por_periodos_377`** (`0` axiomas): todos los períodos completos $\{5, 20, 17, 34, 68\}$ dividen exactamente a $4080 = 12 \cdot \\mathrm{lcm}(20, 68)$.
 7. **`teorema_maestro_377`**: síntesis unificada del paquete.
 
 ### Delimitación honesta del alcance
@@ -39,7 +39,7 @@ Este resultado certifica las normalizaciones gaussianas y los períodos exactos 
 
 This repository contains the complete proof, scientific article, and self-contained Lean 4.36.0 + Mathlib formalization of **Theorem #377** from the MILO Master Index (`MILO.CierreAmpliado_4080_661.Bloque1.normalizaciones_y_periodos_mod41_67_137`, Code #3, `FORMAL_N3/Codigo03_MILO4080_661_Bloque1_Mod41_Periodos_CierreAlg.lean`, lines 112–122).
 
-In the $3\times 3$ magic square of squares problem ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, distinct and primitive, eight equal magic sums), Block 1 of Code #3 studies the infinite exponent progression $d = 4080 t + 2$ for $(5, 17, 661)$. **Theorem #377** certifies all nine normalized unit Gaussian phases $p^2 h_p = \pi_p^4$ and their exact minimal semiperiods in $\mathbb{Z}/41\mathbb{Z}$, $\mathbb{Z}/67\mathbb{Z}$, and $\mathbb{Z}/137\mathbb{Z}$, together with the $\bmod\,41$ filter ($\ell = 2$) and the exact divisibility of $4080 = 12 \cdot \operatorname{lcm}(20, 68)$ by every full period.
+In the $3\times 3$ magic square of squares problem ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, distinct and primitive, eight equal magic sums), Block 1 of Code #3 studies the infinite exponent progression $d = 4080 t + 2$ for $(5, 17, 661)$. **Theorem #377** certifies all nine normalized unit Gaussian phases $p^2 h_p = \pi_p^4$ and their exact minimal semiperiods in $\mathbb{Z}/41\mathbb{Z}$, $\mathbb{Z}/67\mathbb{Z}$, and $\mathbb{Z}/137\mathbb{Z}$, together with the $\bmod\,41$ filter ($\ell = 2$) and the exact divisibility of $4080 = 12 \cdot \\mathrm{lcm}(20, 68)$ by every full period.
 
 ### Honest Scope Delimitation
 
