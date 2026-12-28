@@ -1,0 +1,13 @@
+EXIT_CODE_EXTRACT: 0
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS: 0
+--- Teorema377Normalizaciones.lean ---
+'MILO.CierreAmpliado_4080_661.Bloque1.normalizaciones_y_periodos_mod41_67_137' depends on axioms: [propext, Quot.sound]
+--- Teorema377NormalizacionesVerificado.lean ---
+'MILO.CierreAmpliado_4080_661.Bloque1.normalizaciones_y_periodos_mod41_67_137' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema377.normas_unitarias_y_raices_gaussianas_377' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema377.minimalidad_semiperiodos_mod41_67_137' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema377.mod41_fuerza_ell_dos_377' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema377.periodicidad_universal_gp_377' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema377.divisibilidad_progresion_4080_por_periodos_377' does not depend on any axioms
+'MILO.Teorema377.teorema_maestro_377' depends on axioms: [propext, Quot.sound]

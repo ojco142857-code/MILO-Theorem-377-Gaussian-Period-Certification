@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip
+}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#377 de MILO}\\[0.4em]
+\large Normalizaciones Gaussianas Unitarias y Per\'iodos Exactos en $\mathbb{Z}/41\mathbb{Z}$, $\mathbb{Z}/67\mathbb{Z}$ y $\mathbb{Z}/137\mathbb{Z}$}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{27 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y verificada en Lean~4.36.0 + Mathlib y SymPy~1.14.0, del \textbf{Teorema \#377} del \'Indice Maestro del Proyecto MILO (\path{MILO.CierreAmpliado_4080_661.Bloque1.normalizaciones_y_periodos_mod41_67_137}, C\'odigo~\#3, \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque1_Mod41_Periodos_CierreAlg.lean}, l\'ineas 112--122).
+
+En el problema $9/9$ estrictamente positivo se busca un cuadrado m\'agico $3\times 3$ primitivo de nueve cuadrados enteros positivos distintos $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$) con las ocho sumas iguales a $3E$, donde $E = L^2$. En el Nivel~3 ($N_3$, centros triprimos $L = p^a q^b r^c$), el C\'odigo~\#3 analiza la progresi\'on infinita $d = 4080 t + 2$ para la terna de primos $(5, 17, 661)$, cuyas factorizaciones gaussianas son
+\[
+  5 = 1^2 + 2^2, \qquad 17 = 1^2 + 4^2, \qquad 661 = 6^2 + 25^2.
+\]
+En el anillo de pares gaussianos $\mathcal{G}(R) = R \times R$ dotado del producto $(a, b) \cdot (c, d) = (ac - bd, ad + bc)$ (\path{gm}) y de la potenciaci\'on recursiva $z^0 = (1, 0)$, $z^{n+1} = z^n \cdot z$ (\path{gp}), normalizar $\pi_p^4$ por la norma $p^2$ produce fases de norma $1$ en $\mathcal{G}(\mathbb{Z}/q\mathbb{Z})$ para cada m\'odulo auxiliar $q \in \{41, 67, 137\}$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#377.}
+\emph{Con las nueve fases normalizadas:}
+\begin{itemize}
+  \item \emph{en $\mathbb{Z}/41\mathbb{Z}$: $h_5 = (3, 22)$, $h_{17} = (19, 3)$, $h_{661} = (17, 9)$;}
+  \item \emph{en $\mathbb{Z}/67\mathbb{Z}$: $h_5 = (56, 58)$, $h_{17} = (30, 46)$, $h_{661} = (27, 64)$;}
+  \item \emph{en $\mathbb{Z}/137\mathbb{Z}$: $h_5 = (60, 10)$, $h_{17} = (29, 121)$, $h_{661} = (31, 100)$,}
+\end{itemize}
+\emph{se verifican las nueve igualdades de normalizaci\'on $25 h_5 = (1, 2)^4$, $289 h_{17} = (1, 4)^4$, $661^2 h_{661} = (6, 25)^4$ y los nueve semiper\'iodos:}
+\begin{align*}
+  q = 41:\quad & h_5^5 = (1, 0), \quad h_{17}^{10} = (-1, 0), \quad h_{661}^5 = (1, 0), \\
+  q = 67:\quad & h_5^{17} = (-1, 0), \quad h_{17}^{17} = (1, 0), \quad h_{661}^{17} = (-1, 0), \\
+  q = 137:\quad & h_5^{34} = (-1, 0), \quad h_{17}^{17} = (1, 0), \quad h_{661}^{34} = (-1, 0).
+\end{align*}
+
+\medskip
+\noindent\textbf{Motores estructurales incluidos en el paquete verificado.}
+Junto al extracto puro del Teorema~\#377, el m\'odulo \path{Teorema377NormalizacionesVerificado.lean} formaliza seis motores estructurales:
+\begin{enumerate}
+  \item \path{normas_unitarias_y_raices_gaussianas_377}: descomposici\'on $5 = 1^2 + 2^2$, $17 = 1^2 + 4^2$, $661 = 6^2 + 25^2$ y norma unitaria $a^2 + b^2 = 1$ de las nueve fases.
+  \item \path{minimalidad_semiperiodos_mod41_67_137}: ausencia de anulaci\'on de la parte imaginaria para todo $1 \le k < T$ en las nueve fases.
+  \item \path{mod41_fuerza_ell_dos_377}: deducci\'on de $\ell = 2$ en $\mathrm{Fin}\,5$ a partir de $(h_{661}^{(2 + 5 - \ell) \bmod 5})_2 = 0$ en $\mathbb{Z}/41\mathbb{Z}$.
+  \item \path{periodicidad_universal_gp_377}: ley de traslaci\'on $z^{k + T} = \pm z^k$ v\'alida en todo anillo conmutativo $R$.
+  \item \path{divisibilidad_progresion_4080_por_periodos_377} ($0$ axiomas): verificaci\'on de $4080 = 12 \cdot \operatorname{lcm}(20, 68)$ y divisibilidad por todos los per\'iodos completos $\{5, 20, 17, 34, 68\}$.
+  \item \path{teorema_maestro_377}: s\'intesis unificada del paquete.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#377 certifica el bloque modular de los tres primeros m\'odulos auxiliares $q \in \{41, 67, 137\}$ para $(5, 17, 661)$ y su compatibilidad exacta con la progresi\'on $d = 4080 t + 2$. No cierra por s\'i solo los m\'odulos grandes ($5101$ y $110\,977$), ni el cierre global de $N_3$ ni del problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Cuartas potencias gaussianas exactas y normalizaci\'on}
+
+Calculamos primero en $\mathbb{Z}[i]$ las tres cuartas potencias exactas de las bases gaussianas:
+\begin{align*}
+  (1 + 2i)^2 &= -3 + 4i, & (1 + 2i)^4 &= (-3 + 4i)^2 = -7 - 24i, \\
+  (1 + 4i)^2 &= -15 + 8i, & (1 + 4i)^4 &= (-15 + 8i)^2 = 161 - 240i, \\
+  (6 + 25i)^2 &= -589 + 300i, & (6 + 25i)^4 &= (-589 + 300i)^2 = 256\,921 - 353\,400i.
+\end{align*}
+Sus normas son exactamente $7^2 + 24^2 = 625 = 25^2$, $161^2 + 240^2 = 83\,521 = 289^2$ y $256\,921^2 + 353\,400^2 = 190\,900\,210\,441 = 661^4 = (661^2)^2$.
+
+Para cada primo $q \in \{41, 67, 137\}$, como $\gcd(q, 5 \cdot 17 \cdot 661) = 1$, existen los inversos de $25$, $289$ y $661^2$ en $\mathbb{Z}/q\mathbb{Z}$, determinando de forma \'unica la fase $h_p = (p^2)^{-1} \pi_p^4$:
+\begin{itemize}
+  \item \textbf{M\'odulo $41$:} $25 \cdot (3, 22) = (75, 550) \equiv (34, 17) \equiv (-7, -24) \pmod{41}$; $289 \equiv 2 \pmod{41}$ y $2 \cdot (19, 3) = (38, 6) \equiv (161, -240) \pmod{41}$; $661 \equiv 5 \pmod{41}$, $661^2 \equiv 25 \pmod{41}$ y $25 \cdot (17, 9) = (425, 225) \equiv (15, 20) \equiv (256\,921, -353\,400) \pmod{41}$.
+  \item \textbf{M\'odulo $67$:} $25 \cdot (56, 58) \equiv (60, 43) \equiv (-7, -24)$; $289 \equiv 21 \pmod{67}$ y $21 \cdot (30, 46) \equiv (27, 28) \equiv (161, -240)$; $661 \equiv 58 \equiv -9 \pmod{67}$, $661^2 \equiv 14 \pmod{67}$ y $14 \cdot (27, 64) \equiv (43, 25) \equiv (256\,921, -353\,400) \pmod{67}$.
+  \item \textbf{M\'odulo $137$:} $25 \cdot (60, 10) \equiv (130, 113) \equiv (-7, -24)$; $289 \equiv 15 \pmod{137}$ y $15 \cdot (29, 121) \equiv (24, 34) \equiv (161, -240)$; $661 \equiv 113 \pmod{137}$, $661^2 \equiv 28 \pmod{137}$ y $28 \cdot (31, 100) \equiv (46, 60) \equiv (256\,921, -353\,400) \pmod{137}$.
+\end{itemize}
+Adem\'as, cada una de las nueve fases satisface $a^2 + b^2 \equiv 1 \pmod q$ (\path{normas_unitarias_y_raices_gaussianas_377}), pues $(p^2)^2 N(h_p) = N(\pi_p^4) = p^4$. La tabla siguiente recoge la comprobaci\'on aritm\'etica expl\'icita de la norma unitaria para las nueve fases:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|c|c|r|r|}
+\hline
+M\'odulo $q$ & Base $p$ & Fase $(a, b)$ & $a^2 + b^2$ & Reducci\'on m\'odulo $q$ \\
+\hline
+$41$  & $5$   & $(3, 22)$   & $9 + 484 = 493$       & $493 = 12 \cdot 41 + 1 \equiv 1$ \\
+$41$  & $17$  & $(19, 3)$   & $361 + 9 = 370$       & $370 = 9 \cdot 41 + 1 \equiv 1$ \\
+$41$  & $661$ & $(17, 9)$   & $289 + 81 = 370$      & $370 = 9 \cdot 41 + 1 \equiv 1$ \\
+$67$  & $5$   & $(56, 58)$  & $3136 + 3364 = 6500$  & $6500 = 97 \cdot 67 + 1 \equiv 1$ \\
+$67$  & $17$  & $(30, 46)$  & $900 + 2116 = 3016$   & $3016 = 45 \cdot 67 + 1 \equiv 1$ \\
+$67$  & $661$ & $(27, 64)$  & $729 + 4096 = 4825$   & $4825 = 72 \cdot 67 + 1 \equiv 1$ \\
+$137$ & $5$   & $(60, 10)$  & $3600 + 100 = 3700$   & $3700 = 27 \cdot 137 + 1 \equiv 1$ \\
+$137$ & $17$  & $(29, 121)$ & $841 + 14\,641 = 15\,482$ & $15\,482 = 113 \cdot 137 + 1 \equiv 1$ \\
+$137$ & $661$ & $(31, 100)$ & $961 + 10\,000 = 10\,961$ & $10\,961 = 80 \cdot 137 + 1 \equiv 1$ \\
+\hline
+\end{tabular}
+\tablacaption{Verificaci\'on entera exacta de la pertenencia al c\'irculo unitario ($a^2 + b^2 \equiv 1 \pmod q$) para las nueve fases del Teorema~\#377.}
+\end{center}
+
+\section{Paso 2: Semiper\'iodos exactos, minimalidad y filtro m\'odulo $41$}
+
+En el c\'irculo unitario de $\mathcal{G}(\mathbb{Z}/q\mathbb{Z})$, el orden del grupo es $q - 1$ si $q \equiv 1 \pmod 4$ ($q = 41$: orden $40$; $q = 137$: orden $136$) y $q + 1$ si $q \equiv 3 \pmod 4$ ($q = 67$: orden $68$). Por tanto, todo elemento $h_p$ tiene orden divisor de $40$ (en $q = 41$), de $68$ (en $q = 67$) y de $136$ (en $q = 137$).
+
+La verificaci\'on exacta en el n\'ucleo de Lean (\path{normalizaciones_y_periodos_mod41_67_137} y \path{minimalidad_semiperiodos_mod41_67_137}) determina el menor entero positivo $T$ tal que $(h_p^T)_2 = 0$, obteniendo:
+\begin{itemize}
+  \item $q = 41$: $h_5^5 = (1, 0)$, $h_{17}^{10} = (-1, 0)$ (orden $20$), $h_{661}^5 = (1, 0)$;
+  \item $q = 67$: $h_5^{17} = (-1, 0)$ (orden $34$), $h_{17}^{17} = (1, 0)$, $h_{661}^{17} = (-1, 0)$ (orden $34$);
+  \item $q = 137$: $h_5^{34} = (-1, 0)$ (orden $68$), $h_{17}^{17} = (1, 0)$, $h_{661}^{34} = (-1, 0)$ (orden $68$).
+\end{itemize}
+
+Para ilustrar la comprobaci\'on expl\'icita paso a paso en $\mathbb{Z}/41\mathbb{Z}$, registramos las potencias sucesivas de $h_5 = (3, 22)$ y $h_{17} = (19, 3)$:
+\begin{align*}
+  h_5^1 &= (3, 22), & h_5^2 &= (17, 9) = h_{661}, & h_5^3 &= (17, 32), & h_5^4 &= (3, 19), & h_5^5 &= (1, 0); \\
+  h_{17}^1 &= (19, 3), & h_{17}^2 &= (24, 32), & h_{17}^3 &= (32, 24), & h_{17}^4 &= (3, 19), & h_{17}^5 &= (0, 1).
+\end{align*}
+De $h_{17}^5 = (0, 1) = i$ se obtiene de inmediato $h_{17}^{10} = (0, 1)^2 = (-1, 0) = (40, 0)$ (y en particular ninguna potencia $1 \le k < 10$ tiene parte imaginaria nula, porque $h_{17}^{5 + j} = i \cdot h_{17}^j$ intercambia y cambia de signo las coordenadas no nulas de $h_{17}^1, \dots, h_{17}^4$). Asimismo, la identidad $h_5^2 = h_{661}$ en $\mathbb{Z}/41\mathbb{Z}$ explica por qu\'e $h_5$ y $h_{661}$ generan el mismo subgrupo c\'iclico de orden $5$.
+
+Como aplicaci\'on inmediata en $\mathbb{Z}/41\mathbb{Z}$, calculamos expl\'icitamente la \'orbita completa de $h_{661} = (17, 9)$ para los cinco valores $\ell \in \{0, 1, 2, 3, 4\}$ con exponente $k(\ell) = (2 + 5 - \ell) \bmod 5$:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\ell \in \mathrm{Fin}\,5$ & Exponente $k = (7 - \ell) \bmod 5$ & $h_{661}^k \in \mathcal{G}(\mathbb{Z}/41\mathbb{Z})$ & ¿Parte imaginaria nula? \\
+\hline
+$0$ & $2$ & $(3, 19)$  & No ($19 \ne 0$) \\
+$1$ & $1$ & $(17, 9)$  & No ($9 \ne 0$) \\
+$2$ & $0$ & $(1, 0)$   & \textbf{S\'i ($0 = 0$)} \\
+$3$ & $4$ & $(17, 32)$ & No ($32 \ne 0$) \\
+$4$ & $3$ & $(3, 22)$  & No ($22 \ne 0$) \\
+\hline
+\end{tabular}
+\tablacaption{\'Orbita completa de $h_{661}$ en $\mathbb{Z}/41\mathbb{Z}$ verificada en SymPy~1.14.0 y Lean~4.36.0 (\path{mod41_fuerza_ell_dos_377}).}
+\end{center}
+
+Se concluye de manera incondicional que $(h_{661}^{(2 + 5 - \ell) \bmod 5})_2 = 0 \implies \ell = 2$.
+
+\section{Paso 3: Periodicidad universal y sincronizaci\'on con $d = 4080 t + 2$}
+
+Para extender estos c\'alculos finitos a toda la progresi\'on infinita $d = 4080 t + 2$ ($t \in \mathbb{N}$), demostramos primero la asociatividad de \path{gm} y la ley aditiva de exponentes $z^{a + b} = z^a \cdot z^b$ (\path{gp_add}) en cualquier anillo conmutativo $R$:
+\begin{enumerate}
+  \item \textbf{Asociatividad de \path{gm}:} para cualesquiera $x = (x_1, x_2)$, $y = (y_1, y_2)$, $z = (z_1, z_2) \in \mathcal{G}(R)$, ambas expresiones $((x \cdot y) \cdot z)$ y $(x \cdot (y \cdot z))$ coinciden coordenada a coordenada con
+  \[
+    \bigl(x_1 y_1 z_1 - x_2 y_2 z_1 - x_1 y_2 z_2 - x_2 y_1 z_2,\; x_1 y_1 z_2 - x_2 y_2 z_2 + x_1 y_2 z_1 + x_2 y_1 z_1\bigr).
+  \]
+  \item \textbf{Ley aditiva $z^{a + b} = z^a \cdot z^b$:} por inducci\'on sobre $b \in \mathbb{N}$, el caso base $b = 0$ es $z^a \cdot (1, 0) = z^a$, y el paso inductivo usa la asociatividad:
+  \[
+    z^{a + (b + 1)} = z^{a + b} \cdot z = (z^a \cdot z^b) \cdot z = z^a \cdot (z^b \cdot z) = z^a \cdot z^{b + 1}.
+  \]
+\end{enumerate}
+De ah\'i sigue inmediatamente el Motor~4 (\path{periodicidad_universal_gp_377}):
+\begin{itemize}
+  \item si $z^T = (1, 0)$, entonces $z^{k + T} = z^k \cdot (1, 0) = z^k$;
+  \item si $z^T = (-1, 0)$, entonces $z^{k + T} = z^k \cdot (-1, 0) = (-(z^k)_1, -(z^k)_2)$ (y por tanto $z^{k + 2T} = z^k$).
+\end{itemize}
+En particular, toda fase $h_p$ con semiper\'iodo $T$ y signo $-1$ tiene per\'iodo completo $2T$. Para las nueve fases del Teorema~\#377, los per\'iodos completos son $\{5, 20, 17, 34, 68\}$, y se cumple exactamente (\path{divisibilidad_progresion_4080_por_periodos_377}):
+\[
+  \operatorname{lcm}(5, 20, 17, 34, 68) = \operatorname{lcm}(20, 68) = 340, \qquad 4080 = 12 \cdot 340.
+\]
+En consecuencia, sumar $4080$ al exponente deja invariantes las nueve fases en $\mathbb{Z}/41\mathbb{Z}$, $\mathbb{Z}/67\mathbb{Z}$ y $\mathbb{Z}/137\mathbb{Z}$, de modo que el comportamiento en $d = 4080 t + 2$ coincide con el de $d = 2$ para todo $t \in \mathbb{N}$. Expl\'icitamente, los cocientes exactos de $4080 = 2^4 \cdot 3 \cdot 5 \cdot 17$ respecto de cada per\'iodo completo y del m\'inimo com\'un m\'ultiplo son:
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|l|r|l|}
+\hline
+Per\'iodo $P$ & M\'odulos y fases & $4080 / P$ & Efecto sobre $h_p^{4080 t + 2}$ \\
+\hline
+$5$  & $q = 41$ ($h_5, h_{661}$)       & $816$ & $(h_p^5)^{816 t} h_p^2 = h_p^2$ \\
+$17$ & $q = 67, 137$ ($h_{17}$)        & $240$ & $(h_{17}^{17})^{240 t} h_{17}^2 = h_{17}^2$ \\
+$20$ & $q = 41$ ($h_{17}$)             & $204$ & $(h_{17}^{20})^{204 t} h_{17}^2 = h_{17}^2$ \\
+$34$ & $q = 67$ ($h_5, h_{661}$)       & $120$ & $(h_p^{34})^{120 t} h_p^2 = h_p^2$ \\
+$68$ & $q = 137$ ($h_5, h_{661}$)      & $60$  & $(h_p^{68})^{60 t} h_p^2 = h_p^2$ \\
+\hline
+$\operatorname{lcm} = 340$ & $\{41, 67, 137\}$ & $12$ & Invarianza para todo $t \in \mathbb{N}$ \\
+\hline
+\end{tabular}
+\tablacaption{Divisibilidad exacta del paso $4080$ por los cinco per\'iodos completos del Teorema~\#377.}
+\end{center}
+
+\section{Paso 4: Correspondencia formal en Lean 4.36.0 + Mathlib y alcance honesto}
+
+La formalizaci\'on autocontenida en Lean~4.36.0 + Mathlib se distribuye en dos archivos:
+\begin{itemize}
+  \item \path{Teorema377Normalizaciones.lean}: definiciones puras (\path{G}, \path{gm}, \path{gp}), las nueve constantes en \path{ZMod 41}, \path{ZMod 67} y \path{ZMod 137}, y el extracto exacto del Teorema~\#377 (\path{normalizaciones_y_periodos_mod41_67_137}).
+  \item \path{Teorema377NormalizacionesVerificado.lean}: importa el extracto puro y certifica los seis motores estructurales y el Teorema Maestro \path{teorema_maestro_377}.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{5.5cm}|p{5.2cm}|p{3.9cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{normalizaciones_y_periodos_mod41_67_137} & Teorema \#377: 9 normalizaciones y 9 semiper\'iodos & \path{[propext, Quot]} \\
+\path{normas_unitarias_y_raices_gaussianas_377} & Normas $5, 17, 661$ y $a^2 + b^2 = 1$ en las 9 fases & \path{[propext, Quot]} \\
+\path{minimalidad_semiperiodos_mod41_67_137} & Minimalidad estricta de los 9 semiper\'iodos & \path{[propext, Quot]} \\
+\path{mod41_fuerza_ell_dos_377} & Filtro $\bmod\,41$: parte imaginaria nula $\Rightarrow \ell = 2$ & \path{[propext, Quot]} \\
+\path{periodicidad_universal_gp_377} & Traslaci\'on universal $h^{k + T} = \pm h^k$ & \path{[propext, Quot]} \\
+\path{divisibilidad_progresion_4080_por_periodos_377} & $4080 = 12 \cdot \operatorname{lcm}(20, 68)$ & $0$ axiomas \\
+\path{teorema_maestro_377} & S\'intesis unificada del paquete \#377 & \path{[propext, Quot]} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia completa de declaraciones y axiomas en Lean~4.36.0 + Mathlib (\path{Quot} abrevia \path{Quot.sound}).}
+\end{center}
+
+Ambos archivos compilaron en serie con Lean~4.36.0 + Mathlib (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE_EXTRACT = 0}, \path{EXIT_CODE_VERIFICADO = 0}, $0$ errores, $0$ advertencias, $0$~\path{sorry}, $0$~\path{sorryAx} y sin \path{native_decide}.
+
+\medskip
+\noindent\textbf{Cierre de alcance.}
+El Teorema~\#377 certifica las normalizaciones gaussianas y los semiper\'iodos exactos en $\mathbb{Z}/41\mathbb{Z}$, $\mathbb{Z}/67\mathbb{Z}$ y $\mathbb{Z}/137\mathbb{Z}$ para la progresi\'on $d = 4080 t + 2$ ($R = 661$), fundamentando el filtro $\bmod\,41$ ($\ell = 2$) y la invarianza respecto al paso $4080$. Los m\'odulos restantes del C\'odigo~\#3 ($5101$ y $110\,977$), el cierre global de $N_3$ y el problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos en el Proyecto MILO.
+
+\end{document}
